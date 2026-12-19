@@ -7,7 +7,8 @@ const execute = promisify(execFile);
 export async function inspect(capture) {
   if (!captures.includes(capture)) throw new Error('Unknown bench capture');
   const args = ['sandbox', 'exec', 'busguard', '--', '/usr/local/bin/python',
-    '-IB', '/opt/busguard/worker.py', capture === 'probe' ? '--probe' : capture];
+    '-IB', ...(capture === 'probe' ? ['/opt/busguard/live_probe.py'] :
+      ['/opt/busguard/worker.py', '--openshell', capture])];
   const { stdout } = await execute('openshell', args, { timeout: 20000, maxBuffer: 65536 });
   return stdout;
 }
@@ -28,11 +29,21 @@ export default {
         properties: { capture: { type: 'string', enum: captures } },
       },
       async execute(_id, { capture }) {
-        return { content: [{ type: 'text', text: await inspect(capture) }] };
+        return { content: [{ type: 'text', text: await (process.env.BUSGUARD_OFFLINE === '1' ? inspectOffline(capture) : inspect(capture)) }] };
       },
     });
   },
 };
+
+async function inspectOffline(capture) {
+  if (!captures.includes(capture)) throw new Error('Unknown bench capture');
+  const { stdout } = await execute('docker', [
+    'run', '--rm', '--network', 'none', '--cap-drop', 'ALL', '--security-opt',
+    'no-new-privileges', '--tmpfs', '/workspace/reports:mode=1777',
+    'busguard:local', 'python', '-IB', '/opt/busguard/worker.py', capture === 'probe' ? '--probe' : capture,
+  ], { timeout: 20000, maxBuffer: 65536 });
+  return stdout;
+}
 
 async function triage({ offline }) {
   let read = inspect;
@@ -46,13 +57,9 @@ async function triage({ offline }) {
       if (err.code !== 1 || !err.stdout.includes('exceeds_boundary')) throw err;
       console.log(err.stdout.trim());
     }
-    read = async capture => (await execute('docker', [
-      'run', '--rm', '--network', 'none', '--cap-drop', 'ALL', '--security-opt',
-      'no-new-privileges', '--tmpfs', '/workspace/reports:mode=1777',
-      'busguard:local', 'python', '-IB', 'worker.py', capture === 'probe' ? '--probe' : capture,
-    ], { timeout: 20000 })).stdout;
+    read = inspectOffline;
   }
-  console.log('02 / Runtime checks  ·  ' + (offline ? 'Docker + Landlock + seccomp' : 'OpenShell sandbox + worker filters'));
+  console.log('02 / Runtime checks  ·  ' + (offline ? 'Docker + Landlock + seccomp' : 'OpenShell managed isolation'));
   console.log(await read('probe'));
   const control = await read('control.csv');
   const incident = await read('sleigh.log');

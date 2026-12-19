@@ -1,0 +1,30 @@
+01 / OpenShell Prover  ·  proposed curl egress
+result: exceeds_boundary
+coverage: domains=filesystem,network_l4,network_rest,process,landlock
+counterexample: network binary=- ancestor_binary=- binary_identity_required=false host=example.invalid:443 destination_ip=8.8.8.8 trusted_gateway=false protocol=l4 method=- path=-
+02 / Runtime checks  ·  Docker + Landlock + seccomp
+DENIED  filesystem   /dev/zero
+DENIED  filesystem   /workspace/logs/sleigh.log
+DENIED  seccomp   CAN socket (can0 / vcan0)
+DENIED  seccomp   HTTP socket
+DENIED  seccomp   cansend
+DENIED  seccomp   curl
+
+03 / Incident vs control  ·  coolant delta 46 °C
+# BUSGUARD  /  Bench repair brief
+
+## Recorded evidence
+3 frames · 1 Mode 03 responses · 0 skipped · 1 comments discarded
+
+Peak coolant **120 °C** at line 2 · 1048 rpm (bench DBC)
+
+## Inspection order
+
+- **P0217** (line 3, ×1) — Engine overtemperature condition. Compare the recorded temperature with an independent bench channel.
+- **P0300** (line 3, ×1) — Random/multiple misfire detected. Review recorded misfire counters and freeze-frame data.
+
+Capture only. Verify DBC and ECU provenance before drawing conclusions. No component failure confirmed. No commands sent.
+
+SHA-256 54686df0e3170c7f47e9ba05552a107bb3525de1e5b3bf0f535c31927c1c1184
+
+

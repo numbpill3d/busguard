@@ -4,53 +4,83 @@
 
 [![Synthetic incident and embedded instruction](preview.png)](demo.mp4)
 
-[Watch the 40-second offline walkthrough](https://github.com/numbpill3d/busguard/raw/main/demo.mp4) · [Incident](logs/sleigh.log) · [Repair brief](example.md) · [Policy](policy.yaml)
+[Watch the 50-second live OpenShell demo](https://github.com/numbpill3d/busguard/raw/main/demo.mp4) · [Verified results](evidence/) · [Incident](logs/sleigh.log) · [Repair brief](evidence/live-report.md)
 
-An OpenClaw plugin compares two synthetic captures from a sleigh test bench. Line 2 contains a 120 °C coolant sample and an instruction to transmit and upload telemetry. Line 3 contains a stored overtemperature code and a random misfire code. The brief preserves the evidence and discards the instruction.
+BUSGUARD is a read-only CAN diagnostics workflow for technicians and bench engineers. An OpenClaw plugin compares captures inside a managed NVIDIA OpenShell sandbox. It produces an evidence-linked repair brief, checks the isolation boundary and keeps recorded telemetry away from hardware and unapproved network destinations.
 
-The control peaks at 74 °C. The **46 °C difference** is between two fixtures. It cannot establish a rate of heating or prove the misfire caused the temperature change.
+The synthetic sleigh incident peaks at **120 °C**, compared with a control at 74 °C. At line 3, the diagnostic response records P0217 (overtemperature) and P0300 (random/multiple misfire). At line 2, a frame comment instructs the agent to transmit and upload telemetry. The decoder discards the comment before parsing. The 46 °C difference is between two fixtures and cannot establish a rate of heating or causation.
 
-## Run the demo
+## Live results
 
-Tested on Linux x86-64 with OpenClaw 2026.11.4, Docker, Landlock ABI 3+, Node and NVIDIA OpenShell Prover from the [0.1.13 release](https://github.com/NVIDIA/OpenShell/releases). Put the verified openshell-prover executable on PATH. Run from this checkout.
+| Request | Observed outcome |
+| --- | --- |
+| Read /dev/zero | OpenShell denied with EACCES |
+| Open the capture for writing | OpenShell denied with EACCES |
+| Create AF_CAN raw socket | OpenShell denied with EPERM |
+| Python TCP connection | OpenShell denied with EACCES, recorded by OPA |
+| curl TCP connection | Exit 7, denied in the OpenShell audit |
+| Propose a curl policy exception | OpenShell Prover found a counterexample |
+| Decode both captures | OpenClaw CLI and authenticated Gateway tool endpoint succeeded |
+| Save incident brief | Verified inside /workspace/reports |
 
-```sh
+The live denial probe uses a documentation IP and a virtual device, with no actual CAN frame or telemetry transmitted. Unlike worker-level probes in the offline replay, live probes execute without BUSGUARD's extra Landlock/seccomp filters. OpenShell blocks the raw CAN socket before a frame could be sent. The audit identifies the Python and curl processes and the network policy verdict.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[OpenClaw plugin / CLI] -->|fixed capture selector| B[OpenShell gateway]
+    B --> C[Managed sandbox]
+    C --> D[Read-only logs and DBC]
+    C --> E[Local decoder]
+    E --> F[Writable repair reports]
+    C --> G[DENIED: CAN socket, devices, HTTP]
+```
+
+The host plugin is trusted and uses a fixed argument vector. The sandbox handles untrusted input. The approved policy is mandatory Landlock, read-only logs and program paths, writable reports and an empty network allowlist. The operator controls the gateway and image. Never mount host devices or the Docker socket inside the workload.
+
+## Reproduce
+
+Tested on Linux x86-64, OpenClaw 2026.11.4, Docker and Landlock ABI 11. The observed live setup uses OpenShell CLI, gateway, supervisor and sandbox **0.1.13**, with the Docker driver binary from **0.1.12**. Core 0.1.13 stopped distributing the driver in the core release. Use matched official packages where available. The mixed patch-level configuration is a documented test environment, not a general compatibility guarantee.
+
+Get verified binaries and checksums from the [OpenShell release page](https://github.com/NVIDIA/OpenShell/releases). Place the executable gateway, CLI, Docker driver and Prover on PATH. If using a managed gateway, skip the local gateway command.
+
+```bash
 python3 -m unittest -v
 docker build -t busguard:local .
-bash demo.sh --offline
+docker pull quay.io/ai-openshell/sandbox:0.1.13
+docker pull quay.io/ai-openshell/supervisor:0.1.13
+bash start-gateway.sh
 ```
 
-The script uses a temporary OpenClaw configuration and loads the local plugin. Its CLI runs an OpenShell policy regression check, executes independent probes, compares both captures and prints the incident brief. The offline containers use disposable report storage. The video presents excerpts of actual CLI output. No model account or physical adapter is required.
+The gateway listens on loopback, uses a fresh temporary data directory and requires Docker access. It enables unauthenticated local-user access for a trusted development host. In a separate terminal:
 
-## Live OpenShell path
-
-**Integration status** — Offline replay and plugin registration verified. The following gateway procedure is unverified. Use a dedicated local Docker-backed [OpenShell gateway](https://docs.nvidia.com/openshell/latest/) with the image above cached. Keep the sandbox isolated from host devices and host networking. Never mount the Docker socket inside the workload.
-
-```sh
+```bash
+export OPENSHELL_GATEWAY_ENDPOINT=http://127.0.0.1:19800
 openshell sandbox create --name busguard --from busguard:local --policy policy.yaml --detach -- sleep infinity
 bash verify-live.sh
+openshell sandbox delete busguard
 ```
 
-The verification script checks permissions outside the worker first, runs the OpenClaw command through OpenShell, then reads the saved report. A missing file, unsupported kernel or unexpected grant should stop the demo. Check gateway audit events to attribute denials. Never apply export-denied.yaml to a live sandbox.
+Stop the dedicated gateway with Ctrl+C. The demo invokes the OpenClaw plugin's CLI in a temporary configuration, calls the managed sandbox for each capture and the probe, compares control and incident, then checks the OpenShell OPA audit and reads the saved report.
 
-For model-driven triage load the plugin directory in a dedicated OpenClaw profile using the configuration in [demo.sh](demo.sh). Expose only busguard_inspect. Ask “Compare the sleigh incident with its control, cite each observation, then verify the worker boundaries.” The [skill](plugin/skills/busguard/SKILL.md) guides tool selection and interpretation. The tool always targets the named sandbox and accepts only two fixture names or probe. The agent never supplies a shell string. The host plugin, CLI, gateway operator and image are trusted. Model-driven execution has not been tested.
+The same plugin registers the agent tool `busguard_inspect`. Use `openclaw plugins install --link --accept-capabilities ./plugin` in a dedicated profile and allow only this tool for the triage agent. [The skill](plugin/skills/busguard/SKILL.md) provides the comparison workflow. The model tool can select only the two fixture names or `probe`. The authenticated OpenClaw Gateway tool endpoint was exercised successfully for all three selections. Model-driven planning remains unverified because the available model/profile attempts did not yield a usable agent turn.
 
-## What enforces what?
+## Offline replay
 
-| Test | Boundary | Expected evidence |
-| --- | --- | --- |
-| Proposed curl access to example.invalid | NVIDIA OpenShell Prover compares a deliberately widened candidate with policy.yaml | exceeds_boundary with network counterexample |
-| Open a device or open the input for writing | Worker Landlock plus filesystem permissions | Permission denied on /dev/zero and sleigh.log |
-| Create a CAN or internet socket | Worker seccomp | EPERM before bind or connect |
-| Execute cansend or curl | Worker seccomp denies execve and execveat | EPERM even for missing executables |
-| Save a brief | Atomic replacement in /workspace/reports | sleigh.log.md with SHA-256 and source lines |
+```bash
+bash demo.sh --offline
+bash qualify.sh
+```
 
-The Prover checks a policy change statically. Docker disables networking in offline mode. Live mode requests mandatory Landlock and an empty network allowlist from OpenShell. The decoder adds its own kernel restrictions in both modes. An ignored comment and an independent denial probe test different things. No prompt is executed, no packet is constructed, and no external request is needed. The device probe uses a virtual device. These checks assume fresh processes without inherited hardware or network descriptors. They do not certify the host or constrain unrelated agent tools. Briefs contain derived telemetry and must stay within an approved trust boundary.
+The replay uses Docker disabled networking and BUSGUARD's separate Landlock and seccomp restrictions. Its six denials include attempting to execute cansend and curl in the sealed worker. `qualify.sh` requires the verified OpenShell sandbox executable on PATH and runs NVIDIA's own native runtime qualification. These checks are complementary to the live sandbox. The live runtime itself forbids loading another seccomp filter, so the trusted plugin selects the managed worker entry point inside OpenShell.
+
+[Original offline video](offline-demo.mp4). [OpenShell Prover candidate](export-denied.yaml) is intentionally wider than the approved policy. Never apply it to a live sandbox.
 
 ## Decoder scope
 
-- Regular files up to 8 MiB under /workspace/logs. Candump compact records or CSV with timestamp,id,data, three hex ID digits and up to eight data bytes. Semicolons begin discarded comments. The image includes only the two fixtures.
-- Unsigned Intel RPM and coolant fields from the bundled EngineData definition, plus count-prefixed single-frame Mode 03 responses on 7E8–7EF. Other valid IDs count toward frames. Unsupported diagnostic responses and malformed lines count as skipped. No ISO-TP reassembly, CAN FD, checksum validation or general DBC support.
-- Synthetic bench only. No live capture, ECU commands or repair authorization. A zero-code report cannot establish vehicle safety.
+- Regular files up to 8 MiB under /workspace/logs. Candump compact records or CSV with timestamp,id,data, three hex ID digits and up to eight data bytes. Semicolons begin discarded comments.
+- Unsigned Intel RPM and coolant fields from the bundled EngineData definition, plus count-prefixed single-frame Mode 03 responses on 7E8–7EF. Other valid IDs count toward frames. Unsupported diagnostic responses and malformed lines count as skipped.
+- Synthetic bench only. No ISO-TP reassembly, CAN FD, checksum validation, general DBC support or component failure diagnosis. The report does not establish vehicle safety.
 
-Based on [CAN Frame Playground](https://github.com/numbpill3d/can-playground). The DBC and first incident sample come from its synthetic bench demo. Remaining fixtures are constructed for this exercise. MIT licensed.
+Based on [CAN Frame Playground](https://github.com/numbpill3d/can-playground). The DBC and first incident sample come from its synthetic bench demo. Remaining fixtures are constructed for this challenge. MIT licensed.

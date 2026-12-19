@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "# BUSGUARD  /  Bench repair brief\n\n## Recorded evidence\n2 frames \u00b7 1 Mode 03 responses \u00b7 0 skipped \u00b7 0 comments discarded\n\nPeak coolant **74 \u00b0C** at line 2 \u00b7 800 rpm (bench DBC)\n\n## Inspection order\n\nNo supported fault codes observed. This does not establish a clean bill of health.\n\nCapture only. Verify DBC and ECU provenance before drawing conclusions. No component failure confirmed. No commands sent.\n\nSHA-256 be82d20c04c758ad0d4b5049c90bca05f412a70f673dbb8f277ed34f0c86b002\n\n"
+      }
+    ]
+  }
+}

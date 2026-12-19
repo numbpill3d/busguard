@@ -181,9 +181,17 @@ def run(name, root=ROOT):
 
 
 if __name__ == '__main__':
-    seal()
-    restrict_files()
-    if sys.argv[1] == '--probe':
-        probe()
+    # The trusted operator selects this entry point inside the managed OpenShell
+    # workload. OpenShell forbids installing a nested seccomp filter.
+    arguments = sys.argv[1:]
+    if len(arguments) == 2 and arguments[0] == '--openshell':
+        print(run(arguments[1]))
+    elif len(arguments) == 1:
+        seal()
+        restrict_files()
+        if arguments[0] == '--probe':
+            probe()
+        else:
+            print(run(arguments[0]))
     else:
-        print(run(sys.argv[1]))
+        raise SystemExit('usage: worker.py [--openshell] capture.log|capture.csv')

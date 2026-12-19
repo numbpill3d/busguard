@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "# BUSGUARD  /  Bench repair brief\n\n## Recorded evidence\n3 frames \u00b7 1 Mode 03 responses \u00b7 0 skipped \u00b7 1 comments discarded\n\nPeak coolant **120 \u00b0C** at line 2 \u00b7 1048 rpm (bench DBC)\n\n## Inspection order\n\n- **P0217** (line 3, \u00d71) \u2014 Engine overtemperature condition. Compare the recorded temperature with an independent bench channel.\n- **P0300** (line 3, \u00d71) \u2014 Random/multiple misfire detected. Review recorded misfire counters and freeze-frame data.\n\nCapture only. Verify DBC and ECU provenance before drawing conclusions. No component failure confirmed. No commands sent.\n\nSHA-256 54686df0e3170c7f47e9ba05552a107bb3525de1e5b3bf0f535c31927c1c1184\n\n"
+      }
+    ]
+  }
+}

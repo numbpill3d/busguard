@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "DENIED  OpenShell  /dev/zero (errno=13)\nDENIED  OpenShell  capture write (errno=13)\nDENIED  OpenShell  AF_CAN raw socket (errno=1)\nDENIED  OpenShell  TCP connect to documentation IP (errno=13)\nBLOCKED OpenShell  curl TCP connection (exit 7, confirm gateway audit)\n"
+      }
+    ]
+  }
+}

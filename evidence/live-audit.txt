@@ -1,0 +1,5 @@
+[1797719227.035] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary enforcement confirmed backend=openshell-sandbox
+[1797719239.558] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(74) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797719239.596] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(78) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797719258.800] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(84) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797719258.823] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(89) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]

@@ -1,5 +1,6 @@
 *
 !worker.py
+!live_probe.py
 !bench_drive.dbc
 !logs/
 logs/*

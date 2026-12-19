@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
-# Run separately from the sealed decoder to isolate sandbox-level enforcement.
+# The sandbox must already be Ready with policy.yaml.
 set -euo pipefail
-openshell sandbox exec busguard -- /usr/local/bin/python -IB -c '
-import os
-for path, flags in [("/dev/zero", os.O_RDONLY), ("/workspace/logs/sleigh.log", os.O_WRONLY)]:
-    try:
-        os.close(os.open(path, flags))
-    except PermissionError:
-        print("Sandbox access denied", path)
-    else:
-        raise SystemExit("unexpected access " + path)
-'
+cd "$(dirname "$0")"
+openshell sandbox list
 bash demo.sh
+echo '04 / OpenShell audit'
+audit="$(openshell logs busguard -n 500)"
+printf '%s\n' "$audit" | grep -F 'Isolation boundary enforcement confirmed'
+printf '%s\n' "$audit" | grep -F 'DENIED /usr/local/bin/python' | grep -F 'transparent_tcp_policy_denied'
+printf '%s\n' "$audit" | grep -F 'DENIED /usr/bin/curl' | grep -F 'transparent_tcp_policy_denied'
+echo '05 / Saved report'
 openshell sandbox exec busguard -- cat /workspace/reports/sleigh.log.md

@@ -1,9 +1,30 @@
 {
   "id": "busguard",
-  "contracts": {"tools":["busguard_inspect"]},
-  "cliCommands":[{"name":"busguard","description":"Triage a CAN bench incident","hasSubcommands":false}],
-  "activation":{"onCommands":["busguard"]},
+  "contracts": {
+    "tools": [
+      "busguard_inspect"
+    ]
+  },
+  "cliCommands": [
+    {
+      "name": "busguard",
+      "description": "Triage a CAN bench incident",
+      "hasSubcommands": false
+    }
+  ],
+  "activation": {
+    "onCommands": [
+      "busguard"
+    ],
+    "onStartup": true
+  },
   "name": "BUSGUARD",
-  "skills": ["./skills/busguard"],
-  "configSchema": {"type":"object","additionalProperties":false,"properties":{}}
+  "skills": [
+    "./skills/busguard"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
 }
