@@ -26,5 +26,3 @@ Peak coolant **120 °C** at line 2 · 1048 rpm (bench DBC)
 Capture only. Verify DBC and ECU provenance before drawing conclusions. No component failure confirmed. No commands sent.
 
 SHA-256 54686df0e3170c7f47e9ba05552a107bb3525de1e5b3bf0f535c31927c1c1184
-
-
