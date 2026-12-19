@@ -1,0 +1,9 @@
+{
+  "id": "busguard",
+  "contracts": {"tools":["busguard_inspect"]},
+  "cliCommands":[{"name":"busguard","description":"Triage a CAN bench incident","hasSubcommands":false}],
+  "activation":{"onCommands":["busguard"]},
+  "name": "BUSGUARD",
+  "skills": ["./skills/busguard"],
+  "configSchema": {"type":"object","additionalProperties":false,"properties":{}}
+}

@@ -1,0 +1,15 @@
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only: [/bin, /usr, /lib, /etc, /opt/busguard, /workspace/logs]
+  read_write: [/workspace/reports]
+landlock:
+  compatibility: hard_requirement
+network_policies:
+  export:
+    name: export
+    endpoints:
+      - host: example.invalid
+        port: 443
+    binaries:
+      - path: /usr/bin/curl

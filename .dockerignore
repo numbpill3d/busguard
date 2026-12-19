@@ -1,0 +1,7 @@
+*
+!worker.py
+!bench_drive.dbc
+!logs/
+logs/*
+!logs/sleigh.log
+!logs/control.csv
