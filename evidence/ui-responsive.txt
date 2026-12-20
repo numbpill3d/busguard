@@ -1,0 +1,7 @@
+layout {"viewport":320,"doc":320,"height":2145,"enabled":true}
+layout {"viewport":390,"doc":390,"height":2031,"enabled":true}
+layout {"viewport":768,"doc":768,"height":1246,"enabled":true}
+layout {"viewport":1024,"doc":1024,"height":1239,"enabled":true}
+layout {"viewport":1600,"doc":1600,"height":900,"enabled":true}
+boot recovery passed
+mobile live workflow passed

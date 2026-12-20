@@ -16,7 +16,7 @@ The synthetic incident reaches 120 °C against the control's 74 °C. P0217 and P
 
 ## Demo
 
-[Watch the live 59-second interactive OpenShell console demo](https://github.com/numbpill3d/busguard/raw/main/demo.mp4). [Audit evidence and saved report](https://github.com/numbpill3d/busguard/tree/main/evidence).
+[Watch the live 45-second retro OpenShell console demo](https://github.com/numbpill3d/busguard/raw/main/demo.mp4). [Audit evidence and saved report](https://github.com/numbpill3d/busguard/tree/main/evidence).
 
 ## Track
 
@@ -26,7 +26,7 @@ Workshop Wonders. Diagnostics is a repetitive, evidence-heavy engineering task. 
 
 I am entering the North Pole Security track. The policy confines read and write paths and has an empty network allowlist. The project includes an intentionally excessive policy proposal for an external HTTPS destination. OpenShell Prover rejects that proposal. Native worker filters add device and socket restrictions, including AF_CAN and executable invocation.
 
-The local replay demonstrates six denied operations and a successful brief. OpenShell's native runtime qualification passes on Linux with Landlock ABI 11. The live OpenShell sandbox reached Ready. Independent probes denied device access, log modification, AF_CAN creation and TCP connections. OpenShell’s OPA audit identified both Python and curl network denials. OpenClaw’s authenticated tool endpoint returned both reports and the probe results. The complete live CLI workflow saved the incident brief. The web console recording shows the actual OpenClaw tool calls, the saved report and five blocked actions, then waits for fresh OPA denial events to confirm enforcement.
+The local replay demonstrates six denied operations and a successful brief. OpenShell's native runtime qualification passes on Linux with Landlock ABI 11. The live OpenShell sandbox reached Ready. Independent probes denied device access, log modification, AF_CAN creation and TCP connections. OpenShell’s OPA audit identified both Python and curl network denials. OpenClaw’s authenticated tool endpoint returned both reports and the probe results. The complete live CLI workflow saved the incident brief. The responsive monochrome web console includes a startup screen, operation progress and coolant comparison. Its screen recording shows the actual OpenClaw tool calls, the saved report and five blocked actions, then waits for fresh OPA denial events to confirm enforcement.
 
 ## OpenShell feedback
 

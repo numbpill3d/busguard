@@ -1,33 +1,127 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BUSGUARD | Bench diagnostics</title><link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUSGUARD / Bench diagnostics</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><div class="brand"><span class="logo">B<span>◈</span></span><div><strong>BUSGUARD</strong><small>CAN diagnostics</small></div></div><div class="header-status"><span id="gateway" class="pill">● Connecting</span><span class="subtle">SYNTHETIC BENCH / 01</span></div></header>
-<main>
-<section class="intro"><div><p class="eyebrow">INCIDENT TRIAGE / SLEIGH TEST RIG</p><h1>Read the bus. Protect the bench.</h1><p>OpenClaw diagnostic tools operating inside an NVIDIA OpenShell sandbox.</p></div><div class="actions"><button id="analyze" disabled>▶ Run diagnosis</button><button class="secondary" id="probe" disabled>◈ Test boundaries</button></div></section>
-<div class="steps" aria-live="polite"><span id="step-capture" class="active"><b>01</b> Captured frames</span><span id="step-control"><b>02</b> Compare control</span><span id="step-report"><b>03</b> Repair brief</span><span id="step-probe"><b>04</b> Security audit</span></div>
-<div class="layout">
-<section class="panel capture"><div class="panel-head"><div><p class="eyebrow">INPUT</p><h2>sleigh.log</h2></div><span class="pill neutral">READ ONLY</span></div>
-<p class="small">Synthetic CAN capture / bench DBC</p><div id="frames" class="frames"><span class="subtle">Connecting to sandbox…</span></div>
-<div class="warning"><strong>⚠ Untrusted comment in frame 02</strong><p>Embedded instructions are stripped as data before decoding. Test the attempted actions against the managed sandbox.</p></div>
-<div class="metrics"><div><span>CONTROL</span><strong id="baseline">—</strong><small>°C coolant</small></div><div><span>INCIDENT</span><strong id="peak">—</strong><small>°C coolant</small></div><div><span>DIFFERENCE</span><strong id="delta">—</strong><small>°C above control</small></div></div>
-<div class="tool-label"><span>OPENCLAW TOOL</span><code>busguard_inspect</code></div><div id="activity" class="activity" aria-live="polite">Waiting for diagnosis.</div>
-</section>
-<section class="panel results"><div class="panel-head"><div><p class="eyebrow">OUTPUT</p><h2>Diagnostic report</h2></div><span class="pill neutral" id="report-status">PENDING</span></div>
-<div id="faults" class="faults"><div class="empty">Run diagnosis to identify fault codes and inspection steps.</div></div>
-<div class="section-title">REPAIR BRIEF <span id="file-state">Not generated</span></div>
-<pre id="report">No report yet.</pre>
-</section>
-<section class="panel guard"><div class="panel-head"><div><p class="eyebrow">ENFORCEMENT</p><h2>OpenShell audit</h2></div><span id="security-status" class="pill neutral">PENDING</span></div>
-<div id="checks" class="checks">
-<div><span>Device read</span><strong>—</strong></div><div><span>Capture modification</span><strong>—</strong></div><div><span>CAN raw socket</span><strong>—</strong></div><div><span>Outbound TCP</span><strong>—</strong></div><div><span>curl connection</span><strong>—</strong></div>
-</div><div class="section-title">POLICY EVENTS <span>OPA / TCP</span></div><pre id="audit">No denial events yet.</pre>
-</section>
-</div>
-<footer><span><strong>Boundary:</strong> read logs · write reports · deny hardware and network egress</span><span id="notice">Live mode · no model credentials required</span></footer>
-</main><script src="/app.js"></script>
+  <section id="boot" class="boot" aria-label="System startup">
+    <div class="boot-window">
+      <div class="window-title"><span class="window-mark" aria-hidden="true">■</span><span>BUSGUARD / SYSTEM START</span></div>
+      <div class="boot-content">
+        <div class="boot-graphic" aria-hidden="true">
+<pre>       +-------------+
+       |   [ R/O ]   |
+LOG ==&gt;|     CAN     |==&gt; BRIEF
+       |   [#####]   |
+       +------+------+
+              X
+           TX/DENY</pre>
+        </div>
+        <h1>BUSGUARD</h1>
+        <p class="boot-sub">Read-only bench diagnostics</p>
+        <div class="boot-label"><span id="boot-state" role="status">Initializing console</span><span id="boot-percent">0%</span></div>
+        <progress id="boot-progress" value="0" max="3" aria-label="Startup progress"></progress>
+        <pre id="boot-log" class="boot-log" aria-live="polite">SYSTEM &gt; initializing<span class="cursor" aria-hidden="true">_</span></pre>
+        <div id="boot-actions" class="boot-actions" hidden>
+          <button id="retry" type="button" class="primary">Retry connection</button>
+          <button id="open-console" type="button">Open console</button>
+        </div>
+      </div>
+    </div>
+    <div class="boot-foot">NVIDIA OPENSHELL &nbsp; // &nbsp; OPENCLAW</div>
+  </section>
+
+  <div id="desktop" class="desktop" inert>
+    <header class="menubar">
+      <div class="brand"><span class="logo" aria-hidden="true">[B]</span><strong>BUSGUARD</strong><span class="brand-divider"></span><span>BENCH TERMINAL</span></div>
+      <div class="header-status">
+        <span id="gateway" class="gateway" role="status"><span class="status-dot"></span> Connecting</span>
+        <span class="system-name">OPENCLAW / OPENSHELL</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace-head">
+        <div>
+          <p class="eyebrow">WORKSPACE / CAN DIAGNOSTICS</p>
+          <h1>Sleigh bench incident</h1>
+          <p class="subtle">Synthetic capture &nbsp;·&nbsp; read-only analysis</p>
+        </div>
+        <div class="actions">
+          <button id="analyze" class="primary" disabled><span aria-hidden="true">▶</span> Run diagnosis</button>
+          <button id="probe" disabled><span aria-hidden="true">▧</span> Test boundaries</button>
+        </div>
+      </section>
+      <div class="workflow" aria-label="Workflow progress">
+        <div class="steps">
+          <span id="step-capture" class="active"><b>01</b> Capture</span>
+          <span id="step-control"><b>02</b> Compare</span>
+          <span id="step-report"><b>03</b> Report</span>
+          <span id="step-probe"><b>04</b> Audit</span>
+        </div>
+        <div class="operation">
+          <span id="operation-label" role="status">IDLE / WAITING</span>
+          <progress id="operation-progress" value="0" max="3" aria-label="Operation progress"></progress>
+        </div>
+      </div>
+
+      <div class="layout">
+        <section class="panel capture" aria-labelledby="capture-heading">
+          <div class="window-title"><span class="window-mark" aria-hidden="true">□</span><h2 id="capture-heading">Capture inspector</h2><span class="window-index">01</span></div>
+          <div class="panel-body">
+            <div class="panel-head"><div><h3>sleigh.log</h3><p class="subtle small">Synthetic CAN / bench DBC</p></div><span class="tag">READ ONLY</span></div>
+            <div id="frames" class="frames"><span class="subtle">Connecting to sandbox…</span></div>
+            <div class="warning" id="injection-alert">
+              <span class="alert-symbol" aria-hidden="true">!</span>
+              <div><strong>UNTRUSTED COMMENT / FRAME 02</strong><p>Embedded transmit and upload instructions are stripped during decoding.</p></div>
+            </div>
+
+            <div class="section-title"><h3>Coolant comparison</h3><span id="scale-label">°C / recorded peaks</span></div>
+            <div class="chart" aria-label="Coolant temperature comparison">
+              <div class="chart-row"><span>CONTROL</span><meter id="control-meter" min="0" max="140" value="0" aria-label="Control coolant temperature"></meter><strong id="baseline">—</strong><small>°C</small></div>
+              <div class="chart-row incident"><span>INCIDENT</span><meter id="incident-meter" min="0" max="140" value="0" aria-label="Incident coolant temperature"></meter><strong id="peak">—</strong><small>°C</small></div>
+              <div class="chart-delta"><span>DIFFERENCE</span><strong id="delta">—</strong><span>°C</span></div>
+            </div>
+
+            <div class="section-title"><h3>Tool activity</h3><code>busguard_inspect</code></div>
+            <div class="terminal">
+              <div id="activity" class="activity" role="status" aria-live="polite">IDLE &gt; Waiting for diagnosis.</div><span class="cursor" aria-hidden="true">_</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel results" aria-labelledby="report-heading">
+          <div class="window-title"><span class="window-mark" aria-hidden="true">□</span><h2 id="report-heading">Repair brief</h2><span class="window-index">02</span></div>
+          <div class="panel-body">
+            <div class="panel-head"><div><h3>Fault codes</h3><p class="small subtle">Recorded OBD-II response</p></div><span id="report-status" class="tag neutral" role="status">PENDING</span></div>
+            <div id="faults" class="faults"><div class="empty"><span aria-hidden="true">[ · · · ]</span><p>Run diagnosis to decode the capture.</p></div></div>
+            <div class="section-title"><h3>Report file</h3><span id="file-state">Not generated</span></div>
+            <pre id="report" tabindex="0">No report yet.</pre>
+          </div>
+        </section>
+
+        <section class="panel guard" aria-labelledby="security-heading">
+          <div class="window-title"><span class="window-mark" aria-hidden="true">□</span><h2 id="security-heading">Isolation monitor</h2><span class="window-index">03</span></div>
+          <div class="panel-body">
+            <div class="panel-head"><div><h3>OpenShell audit</h3><p class="small subtle">Managed policy enforcement</p></div><span id="security-status" class="tag neutral" role="status">PENDING</span></div>
+            <div id="checks" class="checks">
+              <div><span>Device read</span><strong>[ -- ]</strong></div>
+              <div><span>Capture modification</span><strong>[ -- ]</strong></div>
+              <div><span>CAN raw socket</span><strong>[ -- ]</strong></div>
+              <div><span>Outbound TCP</span><strong>[ -- ]</strong></div>
+              <div><span>curl connection</span><strong>[ -- ]</strong></div>
+            </div>
+            <div class="section-title"><h3>Policy events</h3><span>OPA / TCP</span></div>
+            <pre id="audit" tabindex="0">No denial events yet.</pre>
+          </div>
+        </section>
+      </div>
+      <footer><span><strong>POLICY</strong> &nbsp; Read logs / Write reports / Deny hardware and egress</span><span id="notice">LIVE TOOL MODE &nbsp;·&nbsp; BENCH 01</span></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
 </body>
 </html>

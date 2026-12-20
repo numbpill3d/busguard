@@ -1,5 +1,9 @@
-[1797720103.793] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary enforcement confirmed backend=openshell-sandbox
-[1797720293.070] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(79) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
-[1797720293.143] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(84) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
-[1797720412.341] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(96) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
-[1797720412.439] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(101) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743104.091] [sandbox] [INFO ] [openshell_supervisor] Isolation boundary enforcement confirmed backend=openshell-sandbox
+[1797743654.206] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(79) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743654.270] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(84) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743658.696] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(95) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743658.718] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(99) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743754.388] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(112) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743754.455] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(117) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743757.904] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/python3.12(130) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797743757.933] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(134) -> 203.0.113.1:9 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]

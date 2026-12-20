@@ -4,7 +4,7 @@
 
 [![Synthetic incident and embedded instruction](preview.png)](demo.mp4)
 
-[Watch the 59-second interactive OpenShell console demo](https://github.com/numbpill3d/busguard/raw/main/demo.mp4) · [Verified results](evidence/) · [Incident](logs/sleigh.log) · [Repair brief](evidence/live-report.md)
+[Watch the 45-second retro OpenShell console demo](https://github.com/numbpill3d/busguard/raw/main/demo.mp4) · [Verified results](evidence/) · [Incident](logs/sleigh.log) · [Repair brief](evidence/live-report.md)
 
 BUSGUARD is a read-only CAN diagnostics workflow for technicians and bench engineers. An OpenClaw plugin compares captures inside a managed NVIDIA OpenShell sandbox. It produces an evidence-linked repair brief, checks the isolation boundary and keeps recorded telemetry away from hardware and unapproved network destinations.
 
@@ -74,7 +74,7 @@ With the managed sandbox Ready, launch a dedicated OpenClaw Gateway and local da
 bash console/start.sh
 ```
 
-Open http://127.0.0.1:19804, select **Run diagnosis**, and then **Test boundaries**. The dashboard calls the authenticated OpenClaw tool endpoint for each fixture and the probe. It reads the saved report back from OpenShell and waits for fresh OPA denial events before marking the checks complete. The screen recording captures this real browser workflow. No model credentials are used. [Previous terminal walkthrough](terminal-demo.mp4) · [Console audit](evidence/ui-audit.txt).
+Open http://127.0.0.1:19804, select **Run diagnosis**, and then **Test boundaries**. The dashboard calls the authenticated OpenClaw tool endpoint for each fixture and the probe. It reads the saved report back from OpenShell and waits for fresh OPA denial events before marking the checks complete. The screen recording captures this real browser workflow in the responsive monochrome console, including startup status, progress bars, coolant comparison and fresh policy events. The interface was exercised at widths from 320 to 1600 px. No model credentials are used. [Previous dashboard walkthrough](dashboard-demo.mp4) · [Terminal walkthrough](terminal-demo.mp4) · [Console audit](evidence/ui-audit.txt) · [Responsive checks](evidence/ui-responsive.txt).
 
 ## Offline replay
 
