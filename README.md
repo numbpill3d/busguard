@@ -4,7 +4,7 @@
 
 [![Synthetic incident and embedded instruction](preview.png)](demo.mp4)
 
-[Watch the 50-second live OpenShell demo](https://github.com/numbpill3d/busguard/raw/main/demo.mp4) · [Verified results](evidence/) · [Incident](logs/sleigh.log) · [Repair brief](evidence/live-report.md)
+[Watch the 59-second interactive OpenShell console demo](https://github.com/numbpill3d/busguard/raw/main/demo.mp4) · [Verified results](evidence/) · [Incident](logs/sleigh.log) · [Repair brief](evidence/live-report.md)
 
 BUSGUARD is a read-only CAN diagnostics workflow for technicians and bench engineers. An OpenClaw plugin compares captures inside a managed NVIDIA OpenShell sandbox. It produces an evidence-linked repair brief, checks the isolation boundary and keeps recorded telemetry away from hardware and unapproved network destinations.
 
@@ -65,6 +65,16 @@ openshell sandbox delete busguard
 Stop the dedicated gateway with Ctrl+C. The demo invokes the OpenClaw plugin's CLI in a temporary configuration, calls the managed sandbox for each capture and the probe, compares control and incident, then checks the OpenShell OPA audit and reads the saved report.
 
 The same plugin registers the agent tool `busguard_inspect`. Use `openclaw plugins install --link --accept-capabilities ./plugin` in a dedicated profile and allow only this tool for the triage agent. [The skill](plugin/skills/busguard/SKILL.md) provides the comparison workflow. The model tool can select only the two fixture names or `probe`. The authenticated OpenClaw Gateway tool endpoint was exercised successfully for all three selections. Model-driven planning remains unverified because the available model/profile attempts did not yield a usable agent turn.
+
+## Interactive diagnostic console
+
+With the managed sandbox Ready, launch a dedicated OpenClaw Gateway and local dashboard:
+
+```bash
+bash console/start.sh
+```
+
+Open http://127.0.0.1:19804, select **Run diagnosis**, and then **Test boundaries**. The dashboard calls the authenticated OpenClaw tool endpoint for each fixture and the probe. It reads the saved report back from OpenShell and waits for fresh OPA denial events before marking the checks complete. The screen recording captures this real browser workflow. No model credentials are used. [Previous terminal walkthrough](terminal-demo.mp4) · [Console audit](evidence/ui-audit.txt).
 
 ## Offline replay
 

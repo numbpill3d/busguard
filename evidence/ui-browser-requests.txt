@@ -1,0 +1,8 @@
+127.0.0.1 - - [19/Dec/2026 17:46:08] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 17:46:26] "POST /api/inspect HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 17:46:27] "POST /api/inspect HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 17:46:27] "GET /api/report HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 17:46:50] "GET /api/audit HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 17:46:52] "POST /api/inspect HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 17:46:52] "GET /api/audit HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 17:46:53] "GET /api/audit HTTP/1.1" 200 -

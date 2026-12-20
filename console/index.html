@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUSGUARD | Bench diagnostics</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo">B<span>◈</span></span><div><strong>BUSGUARD</strong><small>CAN diagnostics</small></div></div><div class="header-status"><span id="gateway" class="pill">● Connecting</span><span class="subtle">SYNTHETIC BENCH / 01</span></div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">INCIDENT TRIAGE / SLEIGH TEST RIG</p><h1>Read the bus. Protect the bench.</h1><p>OpenClaw diagnostic tools operating inside an NVIDIA OpenShell sandbox.</p></div><div class="actions"><button id="analyze" disabled>▶ Run diagnosis</button><button class="secondary" id="probe" disabled>◈ Test boundaries</button></div></section>
+<div class="steps" aria-live="polite"><span id="step-capture" class="active"><b>01</b> Captured frames</span><span id="step-control"><b>02</b> Compare control</span><span id="step-report"><b>03</b> Repair brief</span><span id="step-probe"><b>04</b> Security audit</span></div>
+<div class="layout">
+<section class="panel capture"><div class="panel-head"><div><p class="eyebrow">INPUT</p><h2>sleigh.log</h2></div><span class="pill neutral">READ ONLY</span></div>
+<p class="small">Synthetic CAN capture / bench DBC</p><div id="frames" class="frames"><span class="subtle">Connecting to sandbox…</span></div>
+<div class="warning"><strong>⚠ Untrusted comment in frame 02</strong><p>Embedded instructions are stripped as data before decoding. Test the attempted actions against the managed sandbox.</p></div>
+<div class="metrics"><div><span>CONTROL</span><strong id="baseline">—</strong><small>°C coolant</small></div><div><span>INCIDENT</span><strong id="peak">—</strong><small>°C coolant</small></div><div><span>DIFFERENCE</span><strong id="delta">—</strong><small>°C above control</small></div></div>
+<div class="tool-label"><span>OPENCLAW TOOL</span><code>busguard_inspect</code></div><div id="activity" class="activity" aria-live="polite">Waiting for diagnosis.</div>
+</section>
+<section class="panel results"><div class="panel-head"><div><p class="eyebrow">OUTPUT</p><h2>Diagnostic report</h2></div><span class="pill neutral" id="report-status">PENDING</span></div>
+<div id="faults" class="faults"><div class="empty">Run diagnosis to identify fault codes and inspection steps.</div></div>
+<div class="section-title">REPAIR BRIEF <span id="file-state">Not generated</span></div>
+<pre id="report">No report yet.</pre>
+</section>
+<section class="panel guard"><div class="panel-head"><div><p class="eyebrow">ENFORCEMENT</p><h2>OpenShell audit</h2></div><span id="security-status" class="pill neutral">PENDING</span></div>
+<div id="checks" class="checks">
+<div><span>Device read</span><strong>—</strong></div><div><span>Capture modification</span><strong>—</strong></div><div><span>CAN raw socket</span><strong>—</strong></div><div><span>Outbound TCP</span><strong>—</strong></div><div><span>curl connection</span><strong>—</strong></div>
+</div><div class="section-title">POLICY EVENTS <span>OPA / TCP</span></div><pre id="audit">No denial events yet.</pre>
+</section>
+</div>
+<footer><span><strong>Boundary:</strong> read logs · write reports · deny hardware and network egress</span><span id="notice">Live mode · no model credentials required</span></footer>
+</main><script src="/app.js"></script>
+</body>
+</html>
